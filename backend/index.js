@@ -14,7 +14,13 @@ const GrpRoute = require("./Routes/groups.js")
 const ExpenseRoute = require("./Routes/expenses.js")
 const SettlementRoute = require("./Routes/settlements.js")
 
-app.use(cors({ origin: "http://localhost:5173", credentials: true }))
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://splitmate-nine-rosy.vercel.app"
+    ],
+    credentials: true
+}));
 
 console.log("Mongo_URL exists:", Boolean(process.env.Mongo_URL))
 connectdb(process.env.Mongo_URL)
