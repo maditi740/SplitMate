@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon server.js"
+    "start": "node backend/index.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
