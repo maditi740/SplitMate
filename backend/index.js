@@ -16,7 +16,7 @@ const SettlementRoute = require("./Routes/settlements.js")
 
 app.use(cors({ origin: "http://localhost:5173", credentials: true }))
 
-
+console.log("Mongo_URL exists:", Boolean(process.env.Mongo_URL))
 connectdb(process.env.Mongo_URL)
 
 
