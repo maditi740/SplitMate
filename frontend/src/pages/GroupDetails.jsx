@@ -151,7 +151,7 @@ const getId = value =>
     setMessage("");
 
     try {
-      await post("/settlement", {
+      await post("/settle", {
         _id: groupId,
         to,
         amount
