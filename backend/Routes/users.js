@@ -32,7 +32,12 @@ route.post("/signin",async (req,res)=>{
         if(!isMatch) return res.status(401).json({ error: "Invalid email or password" })
         
         const token = setUser(user)
-        res.cookie("uid", token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 })
+        res.cookie("uid", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
         return res.status(200).json({ message: "Logged in" })
     }
     catch (err) {
@@ -43,7 +48,11 @@ route.post("/signin",async (req,res)=>{
 })
 
 route.post("/logout",(req,res)=>{
-    res.clearCookie("uid")
+    res.clearCookie("uid", {
+        httpOnly: true,
+        secure: true,
+        sameSite: "none"
+    });
     res.json({message: "Logged out"})
 })
 
